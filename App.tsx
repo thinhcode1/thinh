@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { WelcomeScreen } from './components/WelcomeScreen';
 import { StartScreen } from './components/StartScreen';
 import { QuestionModal } from './components/QuestionModal';
 import { EndScreen } from './components/EndScreen';
@@ -10,7 +11,7 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 };
 
 const App: React.FC = () => {
-  const [gameState, setGameState] = useState<GameState>('start');
+  const [gameState, setGameState] = useState<GameState>('welcome');
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number | null>(null);
   const [solvedMask, setSolvedMask] = useState<boolean[]>([]);
@@ -19,37 +20,48 @@ const App: React.FC = () => {
   const sounds = useMemo(() => {
     if (typeof window !== 'undefined') {
         return {
-            tick: new Audio("https://cdn.pixabay.com/audio/2021/08/04/audio_12b0c1b2f3.mp3"),
-            success: new Audio("https://cdn.pixabay.com/audio/2022/11/23/audio_809c2b4536.mp3"),
-            fail: new Audio("https://cdn.pixabay.com/audio/2021/08/04/audio_c668156e15.mp3"),
-            background: new Audio("https://cdn.pixabay.com/audio/2022/08/17/audio_a006894b91.mp3"),
-            click: new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_51341c5946.mp3"),
+            tick: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-tick-tock-of-a-clock-1254.mp3"),
+            success: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-success-software-interface-2001.mp3"),
+            fail: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-system-error-notification-2921.mp3"),
+            background: new Audio("https://assets.mixkit.co/music/preview/mixkit-code-breaker-139.mp3"),
+            click: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-interface-click-1126.mp3"),
         };
     }
     return null;
   }, []);
 
-  const startGame = useCallback(() => {
+  const initializeGame = useCallback(() => {
     const shuffledQuestions = shuffleArray(QUESTIONS);
     setQuestions(shuffledQuestions);
     setSolvedMask(Array(shuffledQuestions.length).fill(false));
     setCurrentQuestionIndex(null);
     setFeedback(null);
-    setGameState('start');
   }, []);
 
   useEffect(() => {
-    startGame();
+    initializeGame();
     if (sounds?.background) {
       sounds.background.loop = true;
       sounds.background.volume = 0.1;
     }
-  }, [sounds, startGame]);
+  }, [sounds, initializeGame]);
+  
+  const handleStartGame = () => {
+    if(sounds?.background.paused) {
+        sounds.background.play().catch(e => console.error("Error playing background music:", e));
+    }
+    setGameState('start');
+  };
+
+  const handleRestartGame = () => {
+    initializeGame();
+    setGameState('start');
+  };
 
   useEffect(() => {
     if (gameState === 'start' && sounds?.background.paused) {
-      sounds.background.play().catch(e => console.log("Music autoplay blocked."));
-    } else if (gameState !== 'start' && !sounds?.background.paused) {
+      sounds.background.play().catch(e => {});
+    } else if (gameState !== 'start' && gameState !== 'welcome' && !sounds?.background.paused) {
       sounds.background.pause();
     }
   }, [gameState, sounds]);
@@ -58,7 +70,7 @@ const App: React.FC = () => {
     if (!solvedMask[index]) {
       setCurrentQuestionIndex(index);
       setGameState('question');
-      sounds?.click.play();
+      sounds?.click.play().catch(()=>{});
     }
   };
 
@@ -68,13 +80,13 @@ const App: React.FC = () => {
 
     let nextMask = solvedMask;
     if (isCorrect && currentQuestionIndex !== null) {
-      sounds?.success.play();
+      sounds?.success.play().catch(()=>{});
       const newMask = [...solvedMask];
       newMask[currentQuestionIndex] = true;
       setSolvedMask(newMask);
       nextMask = newMask;
     } else {
-      sounds?.fail.play();
+      sounds?.fail.play().catch(()=>{});
     }
     
     setGameState('feedback');
@@ -89,7 +101,7 @@ const App: React.FC = () => {
 
   const handleTimeUp = () => {
      setFeedback({ correct: false });
-     sounds?.fail.play();
+     sounds?.fail.play().catch(()=>{});
      setGameState('feedback');
      setTimeout(() => {
         setFeedback(null);
@@ -104,6 +116,10 @@ const App: React.FC = () => {
     <div className="min-h-screen flex items-center justify-center p-4 overflow-hidden">
       <div className="w-full max-w-7xl mx-auto" style={{ aspectRatio: '16 / 9' }}>
         <div className="w-full h-full text-white flex flex-col items-center justify-center relative rounded-2xl shadow-2xl bg-black/20 backdrop-blur-sm border border-white/20">
+          {gameState === 'welcome' && (
+            <WelcomeScreen onStart={handleStartGame} />
+          )}
+
           {gameState === 'start' && (
             <StartScreen onPieceClick={handlePieceClick} solvedMask={solvedMask} questionsCount={questions.length} />
           )}
@@ -119,7 +135,7 @@ const App: React.FC = () => {
           )}
 
           {gameState === 'end' && (
-            <EndScreen onRestart={startGame} />
+            <EndScreen onRestart={handleRestartGame} />
           )}
         </div>
       </div>

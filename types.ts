@@ -12,4 +12,4 @@ export interface Question {
   answers: Answer[];
 }
 
-export type GameState = 'start' | 'question' | 'feedback' | 'end';
+export type GameState = 'welcome' | 'start' | 'question' | 'feedback' | 'end';

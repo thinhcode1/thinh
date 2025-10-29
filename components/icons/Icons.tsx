@@ -8,4 +8,6 @@ export const SparkleIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 
 export const GiftIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.84 6.988 6 7.655 6 8.5v3.5c0 .845.84 1.512 1.976 1.584 1.327.11 2.669.166 4.024.166m0 0c1.355 0 2.697-.056 4.024-.166C17.16 13.512 18 12.845 18 12v-3.5c0-.845-.84-1.512-1.976-1.584C14.697 6.806 13.355 6.75 12 6.75m-6 4.5h12m-12 0a2.25 2.25 0 01-2.25-2.25V7.5a2.25 2.25 0 012.25-2.25h12a2.25 2.25 0 012.25 2.25v3.75a2.25 2.25 0 01-2.25 2.25m-12 0h12" />
+  </svg>
+);
