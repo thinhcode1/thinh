@@ -20,11 +20,11 @@ const App: React.FC = () => {
   const sounds = useMemo(() => {
     if (typeof window !== 'undefined') {
         return {
-            tick: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-tick-tock-of-a-clock-1254.mp3"),
-            success: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-success-software-interface-2001.mp3"),
-            fail: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-system-error-notification-2921.mp3"),
-            background: new Audio("https://assets.mixkit.co/music/preview/mixkit-code-breaker-139.mp3"),
-            click: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-interface-click-1126.mp3"),
+            tick: new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c07781b1f.mp3"),
+            success: new Audio("https://cdn.pixabay.com/download/audio/2022/03/10/audio_c976175b93.mp3"),
+            fail: new Audio("https://cdn.pixabay.com/download/audio/2021/08/04/audio_c6ccf3232f.mp3"),
+            background: new Audio("https://cdn.pixabay.com/download/audio/2023/01/01/audio_8215964a2c.mp3"),
+            click: new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c4a3a6914.mp3"),
         };
     }
     return null;
@@ -42,7 +42,7 @@ const App: React.FC = () => {
     initializeGame();
     if (sounds?.background) {
       sounds.background.loop = true;
-      sounds.background.volume = 0.1;
+      sounds.background.volume = 0.25;
     }
   }, [sounds, initializeGame]);
   

@@ -18,8 +18,8 @@ export const QUESTIONS: Question[] = [
       )
     ),
     answers: [
-      { text: 'x = 2, y = 3', isCorrect: true },
-      { text: 'x = 3, y = 2', isCorrect: false },
+      { text: 'x = 3, y = 2', isCorrect: true, reward: 'Bạn đã mở được một cổng an ninh! Tăng cấp độ truy cập.' },
+      { text: 'x = 2, y = 3', isCorrect: false },
       { text: 'x = 1, y = 4', isCorrect: false },
       { text: 'x = 4, y = 1', isCorrect: false, reward: 'Chúc bạn may mắn lần sau' },
     ],
@@ -35,7 +35,7 @@ export const QUESTIONS: Question[] = [
     ),
     answers: [
       { text: 'x = 2, y = 5', isCorrect: false },
-      { text: 'x = 3, y = 4', isCorrect: true },
+      { text: 'x = 3, y = 4', isCorrect: true, reward: 'Giải mã thành công! Nhận được một đoạn dữ liệu mã hóa.' },
       { text: 'x = 4, y = 3', isCorrect: false },
       { text: 'x = 1, y = 6', isCorrect: false, reward: 'Được tặng 1 điểm phát biểu' },
     ],
@@ -50,7 +50,7 @@ export const QUESTIONS: Question[] = [
       )
     ),
     answers: [
-      { text: 'x = 2, y = 3', isCorrect: true },
+      { text: 'x = 2, y = 3', isCorrect: true, reward: 'Vượt qua tường lửa! Hệ thống đang dần bị kiểm soát.' },
       { text: 'x = 1, y = 4', isCorrect: false },
       { text: 'x = 3, y = 2', isCorrect: false },
       { text: 'x = 4, y = 1', isCorrect: false, reward: 'Được tặng 1 viên kẹo.' },
@@ -66,7 +66,7 @@ export const QUESTIONS: Question[] = [
       )
     ),
     answers: [
-      { text: 'x = 3, y = 2', isCorrect: true },
+      { text: 'x = 3, y = 2', isCorrect: true, reward: 'Truy cập được cấp! Bạn đã chứng minh được năng lực của mình.' },
       { text: 'x = 2, y = 3', isCorrect: false },
       { text: 'x = 4, y = 1', isCorrect: false },
       { text: 'x = 1, y = 4', isCorrect: false, reward: 'Được cộng thêm 10 điểm social credit!' },
@@ -83,7 +83,7 @@ export const QUESTIONS: Question[] = [
     ),
     answers: [
       { text: 'x = 2, y = 3', isCorrect: false },
-      { text: 'x = 3, y = 2', isCorrect: true },
+      { text: 'x = 3, y = 2', isCorrect: true, reward: 'Mã khóa cuối cùng đã bị bẻ gãy! Toàn quyền truy cập.' },
       { text: 'x = 4, y = 1', isCorrect: false },
       { text: 'x = 1, y = 3', isCorrect: false, reward: 'Nhận lời khen từ VŨ KHANG.' },
     ],

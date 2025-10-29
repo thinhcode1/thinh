@@ -112,6 +112,12 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({ question, onAnswer
             <div className="text-center my-8 animate-fade-in flex flex-col items-center justify-center">
                 <SparkleIcon className="w-20 h-20 text-yellow-300" />
                 <h2 className="text-4xl md:text-5xl font-bold text-green-300 mt-2">Chính xác!</h2>
+                {feedback.reward && (
+                  <div className="mt-6 p-4 bg-yellow-400/10 border-2 border-yellow-400/50 rounded-lg w-full max-w-md delayed-slide-up">
+                     <p className="font-bold text-yellow-300 text-lg flex items-center justify-center gap-2"><GiftIcon className="w-6 h-6" /> Phần thưởng đặc biệt!</p>
+                     <p className="text-white mt-2 text-md">&quot;{feedback.reward}&quot;</p>
+                  </div>
+                )}
             </div>
         )}
 
